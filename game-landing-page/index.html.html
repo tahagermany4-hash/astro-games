@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPA Games Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #1A1A2E;
+            --main-bg: #400f6e;
+            --card-bg: #1E1E3A;
+            --purple-cta: hsl(277, 47%, 49%);
+            --purple-light: #ffffff;
+            --text-color: #E0E0E0;
+            --heading-color: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--main-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            direction: ltr;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--heading-color);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            width: 250px;
+            text-align: left;
+            padding-right: 50px;
+        }
+
+        .search-box::after {
+            content: '🔎';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color);
+        }
+
+        /* Hero Banner with Background Image */
+        .hero-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.pinimg.com/1200x/df/17/40/df17401e73478d8bf8fb8797b7957dc9.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 15px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            min-height: 250px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            color: var(--heading-color);
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin: 0 0 15px;
+            color: var(--heading-color);
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            color: var(--text-color);
+        }
+
+        /* Game Cards Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 20px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            color: var(--heading-color);
+        }
+
+        .view-all {
+            color: var(--purple-light);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Game Cards */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding: 0 0 20px 0;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--purple-cta);
+        }
+
+        .game-info {
+            padding: 15px;
+        }
+
+        .game-info h3 {
+            margin: 0 0 10px;
+            color: var(--heading-color);
+            font-size: 20px;
+        }
+
+        .game-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .game-details .platforms,
+        .game-details .stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .game-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Font Awesome Icons */
+        .game-details .icon {
+            font-size: 18px;
+        }
+
+        /* Colors for each icon */
+        .fa-android {
+            color: #3DDC84; /* Android green */
+        }
+        
+        .fa-apple {
+            color: #BDBDBD; /* A light gray for iOS */
+        }
+
+        .fa-star {
+            color: #FFD700; /* Gold color for rating star */
+        }
+        
+        .fa-database {
+            color: #5DADE2; /* Blue color for size icon */
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-image: linear-gradient(to right, #9C27B0, #6A059B);
+            color: var(--heading-color);
+            padding: 12px 40px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features-section {
+            margin-top: 60px;
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            text-align: center;
+            max-width: 250px;
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            color: var(--purple-cta);
+            margin-bottom: 15px;
+        }
+
+        /* --- Media Queries for Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .search-box input {
+                width: 100%;
+                text-align: center;
+                padding-right: 20px;
+            }
+
+            .search-box::after {
+                right: 20px;
+            }
+
+            .hero-banner {
+                padding: 30px;
+                min-height: 200px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .game-card img {
+                height: 150px;
+            }
+            
+            .features-grid {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">ASTRO GAMES</div>
+            <div class="search-box">
+                <input type="text" placeholder="Search for games...">
+            </div>
+        </header>
+
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h1>Discover Endless Fun!</h1>
+                <p>The best exclusive offers for mobile games in one place.</p>
+            </div>
+        </section>
+        
+        <section class="games">
+            <div class="section-header">
+                <h2>Best Games</h2>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="https://imgs.search.brave.com/DhQcooNcljuBrQ3xJvV61NKOFVeDvYS9QlRbIYOFu28/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDE1MDc2/NzQxLndlYnA" alt="Viking Saga">
+                    <div class="game-info">
+                        <h3>Driving Motor Racing Simulator</h3>
+                        <div class="game-details">
+                            <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                <span>
+                                    <i class="fab fa-apple icon"></i>
+                                    iOS
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    320MB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    8.5
+                                </span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Install Now</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://i.postimg.cc/J0XCTtLf/Car-X-Drift-Racing-Online-to-add-modded-tracks-on-consoles.jpg" alt="Space Drifters">
+                    <div class="game-info">
+                        <h3>Space Drifters Race</h3>
+                        <div class="game-details">
+                             <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                <span>
+                                    <i class="fab fa-apple icon"></i>
+                                    iOS
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    900MB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    9.2
+                                </span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Install Now</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://imgs.search.brave.com/e5LBMJED0KhOmXRZh0gBZmNHKkGIObKOq949eedd6lY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bmludGVuZG8tdG93/bi5mci93cC1jb250/ZW50L3VwbG9hZHMv/MjAyMi8wOS9XaWxk/LVJpdmVyLUdhbWVz/LWFubm9uY2UtbGEt/c29ydGllLWRlLVdp/bnRlci1HYW1lcy0y/MDIzLTc1MHgzNzUu/anBn" alt="Mystic Manor">
+                    <div class="game-info">
+                        <h3>Winter Sports Mania</h3>
+                        <div class="game-details">
+                             <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                <span>
+                                    <i class="fab fa-apple icon"></i>
+                                    iOS
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    248MB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    7.9
+                                </span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Install Now</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://i.postimg.cc/3xRn7VyR/1753349146-cyberpunk2077crossoverbringsvsamuraijacketfi.jpg" alt="Cyberpunk Arena">
+                    <div class="game-info">
+                        <h3>Cyberpunk Arena FPS</h3>
+                        <div class="game-details">
+                             <div class="platforms">
+                                <span>
+                                    <i class="fab fa-android icon"></i>
+                                    Android
+                                </span>
+                                <span>
+                                    <i class="fab fa-apple icon"></i>
+                                    iOS
+                                </span>
+                            </div>
+                            <div class="stats">
+                                <span>
+                                    <i class="fas fa-database icon"></i>
+                                    1.2GB
+                                </span>
+                                <span>
+                                    <i class="fas fa-star icon"></i>
+                                    9.5
+                                </span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Install Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure and Safe</h3>
+                    <p>All of our offers have been vetted to ensure a secure experience.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Exclusive Rewards</h3>
+                    <p>Enjoy exclusive perks and rewards with our offers.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Access</h3>
+                    <p>Start playing immediately with no delays.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
